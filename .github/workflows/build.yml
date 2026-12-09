@@ -27,10 +27,7 @@ jobs:
       matrix:
         recipe:
           # !! Add your recipes here
-          - recipe-bazzite-laptop.yml
-          - recipe-bazzite-tower.yml
-          - recipe-bazzite-tower-gnome.yml
-          - recipe-bazzite-theater.yml
+          - recipe-bazzite-tower-hyprland.yml
     steps:
       # the build is fully handled by the reusable github action
       - name: Build Custom Image
