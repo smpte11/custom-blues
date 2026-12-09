@@ -14,11 +14,14 @@ modules:
   - from-file: common.yml
 
   # base image ships terra's Xwayland which does not provide the
-  # arch-qualified name(x86-64) that hyprland requires; swap it for Fedora's
+  # arch-qualified name(x86-64) that hyprland requires; swap for Fedora's in a
+  # single transaction so dependent packages (gamescope-session, plasma) stay
   - type: dnf
-    remove:
-      packages:
-        - terra-xorg-x11-server-Xwayland
+    replace:
+      - from-repo: fedora
+        packages:
+          - old: terra-xorg-x11-server-Xwayland
+            new: xorg-x11-server-Xwayland
 
   - type: dnf
     repos:
