@@ -13,6 +13,13 @@ image-version: stable # latest is also supported if you want new updates ASAP
 modules:
   - from-file: common.yml
 
+  # base image ships terra's Xwayland which does not provide the
+  # arch-qualified name(x86-64) that hyprland requires; swap it for Fedora's
+  - type: dnf
+    remove:
+      packages:
+        - terra-xorg-x11-server-Xwayland
+
   - type: dnf
     repos:
       copr:
@@ -22,9 +29,6 @@ modules:
         - hyprland
         - xdg-desktop-portal-hyprland
         - kitty
-      # base image ships terra's newer Xwayland; keep it, block Fedora's copy
-      exclude:
-        - xorg-x11-server-Xwayland
 
   # minimal Hyprland config for new users; existing users copy from skel
   - type: files
