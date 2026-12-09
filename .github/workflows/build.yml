@@ -15,7 +15,20 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
   cancel-in-progress: true
 jobs:
+  validate:
+    name: Validate Recipes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Validate all recipes
+        run: |
+          for f in recipes/recipe-*.yml; do
+            docker run --rm --entrypoint bluebuild -v $PWD:/repo -w /repo \
+              ghcr.io/blue-build/cli:latest validate --all-errors "$f"
+          done
+
   bluebuild:
+    needs: validate
     name: Build Custom Image
     runs-on: ubuntu-latest
     permissions:

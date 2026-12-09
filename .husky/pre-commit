@@ -1,0 +1,6 @@
+# Run bluebuild validation on staged recipe files (falls back to all recipes).
+# Note: jj does not run git hooks; for jj users run `just validate` manually
+# or rely on the fast `validate` job in build.yml.
+if command -v just >/dev/null 2>&1; then
+  just validate
+fi
