@@ -1,0 +1,11 @@
+[Unit]
+Description=Seed minimal Hyprland config into existing user homes
+After=local-fs.target
+Before=graphical.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/share/ublue-os/hyprland-seed/seed.sh
+
+[Install]
+WantedBy=multi-user.target
