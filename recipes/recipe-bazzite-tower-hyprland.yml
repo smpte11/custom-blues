@@ -22,9 +22,9 @@ modules:
         - hyprland
         - xdg-desktop-portal-hyprland
         - kitty
-    # base image ships terra's newer Xwayland; keep it, block Fedora's copy
-    exclude:
-      - xorg-x11-server-Xwayland
+      # base image ships terra's newer Xwayland; keep it, block Fedora's copy
+      exclude:
+        - xorg-x11-server-Xwayland
 
   # minimal Hyprland config for new users; existing users copy from skel
   - type: files
