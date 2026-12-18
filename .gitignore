@@ -6,3 +6,5 @@ cosign.private
 /.local/
 /.cache/
 /.docker/
+*.iso
+*.iso-CHECKSUM
