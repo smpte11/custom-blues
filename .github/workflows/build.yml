@@ -19,7 +19,7 @@ jobs:
     name: Validate Recipes
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Validate all recipes
         run: |
           for f in recipes/recipe-*.yml; do
